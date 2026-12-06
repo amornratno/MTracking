@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arisara Shop - เช็คสถานะพัสดุ</title>
-  <!-- ฟอนต์ภาษาไทยน่ารักสไตล์การ์ตูน -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sriracha&display=swap" rel="stylesheet">
@@ -39,7 +38,6 @@
       color: var(--brown-text);
     }
 
-    /* กรอบหน้าต่างขยายความกว้างให้เหมาะกับตาราง */
     .browser-window {
       width: 100%;
       max-width: 1040px;
@@ -51,7 +49,6 @@
       position: relative;
     }
 
-    /* แถบด้านบนสุด (Top Bar) */
     .top-bar {
       background: linear-gradient(90deg, #ffd6e4, #ffeaf1);
       padding: 12px 20px;
@@ -91,7 +88,6 @@
       box-shadow: 0 2px 5px rgba(255, 158, 187, 0.2);
     }
 
-    /* พื้นที่เนื้อหาลายสมุดโน้ตมีเส้น */
     .notebook-content {
       padding: 30px 20px 40px;
       background-color: #fffbfc;
@@ -149,7 +145,7 @@
     /* กล่องค้นหา */
     .search-box-wrapper {
       max-width: 540px;
-      margin: 0 auto 26px;
+      margin: 0 auto 24px;
       background: #ffffff;
       padding: 14px;
       border-radius: 22px;
@@ -206,10 +202,45 @@
       display: none;
     }
 
-    /* กล่องตารางสไตล์ Google Sheet */
+    /* แถบข้อความ Welcome ด้านบนเหนือตาราง */
+    .welcome-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 2.5px solid #ffc2d4;
+      border-radius: 16px;
+      padding: 12px 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(255, 158, 187, 0.12);
+      animation: popIn 0.3s ease-out;
+    }
+
+    .welcome-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-count-pill {
+      background: #fff0f5;
+      color: var(--brown-text);
+      border: 1.5px solid #ffadc7;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* กล่องตารางแนวนอนสไตล์ Google Sheet */
     .sheet-container {
       background: #ffffff;
-      border-radius: 20px;
+      border-radius: 18px;
       border: 3px solid #ffc2d4;
       box-shadow: 0 8px 20px rgba(255, 158, 187, 0.18);
       overflow: hidden;
@@ -221,87 +252,73 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    .sheet-header-bar {
-      background: #fff0f5;
-      padding: 14px 20px;
-      border-bottom: 2px dashed #ffc2d4;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .customer-tag {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--pink-dark);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .item-count-tag {
-      background: #ffffff;
-      border: 1.5px solid #ffadc7;
-      color: var(--brown-text);
-      padding: 4px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
     .table-responsive {
       width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    table.parcel-table {
+    table.gsheet-table {
       width: 100%;
-      border-collapse: collapse;
       min-width: 780px;
+      border-collapse: collapse;
       text-align: left;
     }
 
-    .parcel-table th {
-      background: linear-gradient(180deg, #ffadc7 0%, #ff99b9 100%);
+    .gsheet-table th {
+      background: linear-gradient(180deg, #ffadc7 0%, #ff94b6 100%);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.92rem;
-      padding: 13px 14px;
-      border: 1px solid #ff8fb3;
+      font-size: 0.95rem;
+      padding: 14px 14px;
+      border: 1px solid #ff85ac;
       white-space: nowrap;
       text-shadow: 1px 1px 1px rgba(180, 70, 105, 0.35);
     }
 
-    .parcel-table td {
+    .gsheet-table td {
       padding: 12px 14px;
-      border: 1px solid #ffe0e9;
+      border: 1px solid #ffdce7;
       font-size: 0.95rem;
       vertical-align: middle;
+      white-space: nowrap;
+      background-color: #ffffff;
     }
 
-    .parcel-table tbody tr:nth-child(even) {
+    .gsheet-table tbody tr:nth-child(even) td {
       background-color: #fff9fb;
     }
 
-    .parcel-table tbody tr:hover {
+    .gsheet-table tbody tr:hover td {
       background-color: #fff0f5;
+    }
+
+    /* Freeze คอลัมน์แรก (สินค้าที่สั่ง) ให้อยู่กับที่เวลาเลื่อนแนวนอน */
+    .gsheet-table th:first-child,
+    .gsheet-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      border-right: 2px solid #ffc2d4;
     }
 
     .text-right { text-align: right; }
     .text-center { text-align: center; }
+
+    .item-cell {
+      font-weight: 700;
+      color: var(--brown-text);
+    }
 
     .badge-china {
       display: inline-block;
       background: #fff0f5;
       color: #d95b83;
       border: 1px solid #ffadc7;
-      padding: 3px 10px;
-      border-radius: 12px;
+      padding: 4px 12px;
+      border-radius: 14px;
       font-size: 0.85rem;
       font-weight: 600;
-      white-space: nowrap;
     }
 
     .due-text { color: #e6497a; font-weight: 700; }
@@ -312,7 +329,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      white-space: nowrap;
     }
 
     .copy-btn {
@@ -333,14 +349,12 @@
     }
 
     /* แถวสรุปยอดรวมทั้งหมด */
-    .parcel-table tfoot tr {
-      background: linear-gradient(90deg, #ffe3ec, #fff0f5);
-      font-weight: 700;
-    }
-
-    .parcel-table tfoot td {
+    .gsheet-table tfoot td {
+      background: linear-gradient(90deg, #ffe3ec, #fff0f5) !important;
       padding: 14px;
       border-top: 2.5px solid #ff9ebb;
+      border-bottom: none;
+      font-weight: 700;
       font-size: 1rem;
       color: var(--brown-text);
     }
@@ -348,6 +362,18 @@
     .total-highlight {
       font-size: 1.08rem;
       color: var(--pink-dark);
+    }
+
+    .scroll-hint {
+      display: none;
+      text-align: right;
+      font-size: 0.8rem;
+      color: #9e827e;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 780px) {
+      .scroll-hint { display: block; }
     }
 
     .footer-note {
@@ -457,7 +483,6 @@
       }
     });
 
-    // แปลงข้อความตัวเลขที่มีลูกน้ำกลับเป็นตัวเลขเพื่อนำมาบวกรวม
     function parseNumber(val) {
       if (!val || val === "-") return 0;
       const num = Number(String(val).replace(/,/g, ''));
@@ -469,10 +494,10 @@
       let sumBalance = 0;
       let rowsHtml = '';
 
-      // รวบรวมชื่อ FB ที่พบ (กรณีค้นหาบางส่วนแล้วเจอหลายชื่อ)
+      // ดึงชื่อ Facebook ลูกค้ามาแสดงตรงแถบ Welcome ด้านบน
       const uniqueFBs = [...new Set(items.map(i => i.fb))].join(', ');
 
-      items.forEach((item, index) => {
+      items.forEach((item) => {
         const numTotal = parseNumber(item.total);
         const numBalance = parseNumber(item.balance);
         sumTotal += numTotal;
@@ -480,14 +505,13 @@
 
         const isPaid = numBalance === 0;
         const balanceClass = isPaid ? 'paid-text' : 'due-text';
-        const balanceDisplay = isPaid ? '0 (ครบแล้ว)' : numBalance.toLocaleString();
+        const balanceDisplay = isPaid ? '0' : numBalance.toLocaleString();
 
         const hasTracking = item.thaiTracking && item.thaiTracking !== "-" && item.thaiTracking.trim() !== "";
 
         rowsHtml += `
           <tr>
-            <td class="text-center" style="color: #9e827e; font-weight: 700;">${index + 1}</td>
-            <td style="font-weight: 600;">${escapeHtml(item.item)}</td>
+            <td class="item-cell">🛍️ ${escapeHtml(item.item)}</td>
             <td class="text-right">${numTotal.toLocaleString()}</td>
             <td class="text-right ${balanceClass}">${balanceDisplay}</td>
             <td class="text-center"><span class="badge-china">${escapeHtml(item.chinaStatus)}</span></td>
@@ -503,20 +527,20 @@
       });
 
       const tableHtml = `
+        <div class="welcome-banner">
+          <div class="welcome-text">🎀 Welcome (${escapeHtml(uniqueFBs)})</div>
+          <div class="item-count-pill">ทั้งหมด ${items.length} รายการ</div>
+        </div>
+
+        <div class="scroll-hint">👉 เลื่อนตารางไปทางขวาเพื่อดูข้อมูลเพิ่มเติม</div>
         <div class="sheet-container">
-          <div class="sheet-header-bar">
-            <div class="customer-tag">🎀 Facebook ลูกค้า: ${escapeHtml(uniqueFBs)}</div>
-            <div class="item-count-tag">ทั้งหมด ${items.length} รายการ</div>
-          </div>
-          
           <div class="table-responsive">
-            <table class="parcel-table">
+            <table class="gsheet-table">
               <thead>
                 <tr>
-                  <th class="text-center" style="width: 55px;">ลำดับ</th>
                   <th>สินค้าที่สั่ง</th>
-                  <th class="text-right">ยอดรวม (฿)</th>
-                  <th class="text-right">ยอดค้างชำระ (฿)</th>
+                  <th class="text-right">ยอดรวม</th>
+                  <th class="text-right">ยอดค้างชำระ</th>
                   <th class="text-center">สถานะพัสดุในจีน</th>
                   <th class="text-center">ชื่อขนส่งไทย</th>
                   <th>เลขพัสดุไทย</th>
@@ -527,13 +551,13 @@
               </tbody>
               <tfoot>
                 <tr>
-                  <td colspan="2" class="text-right">🌸 ยอดรวมทั้งหมด (${items.length} รายการ) :</td>
-                  <td class="text-right total-highlight">${sumTotal.toLocaleString()} ฿</td>
+                  <td class="text-right">🌸 ยอดรวมทั้งหมด (${items.length} รายการ) :</td>
+                  <td class="text-right total-highlight">${sumTotal.toLocaleString()}</td>
                   <td class="text-right ${sumBalance > 0 ? 'due-text' : 'paid-text'}" style="font-size: 1.08rem;">
-                    ${sumBalance.toLocaleString()} ฿
+                    ${sumBalance.toLocaleString()}
                   </td>
                   <td colspan="3" style="font-size: 0.85rem; color: #9e827e; font-weight: 400;">
-                    ${sumBalance > 0 ? '* ยอดค้างชำระที่ต้องโอนเพิ่มเติม' : '✅ ชำระยอดครบทุกรายการแล้วค่ะ'}
+                    ${sumBalance > 0 ? '* ยอดค้างชำระรวมทั้งหมด (บาท)' : '✅ ชำระยอดครบทุกรายการแล้วค่ะ'}
                   </td>
                 </tr>
               </tfoot>
