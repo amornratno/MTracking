@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arisara Shop - เช็คสถานะพัสดุ</title>
+  <!-- ฟอนต์ภาษาไทยน่ารักสไตล์การ์ตูน -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sriracha&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pink-bg: #fff5f8;
+      --pink-main: #ff9ebb;
+      --pink-dark: #e86f96;
+      --pink-soft: #ffe3ec;
+      --brown-text: #7a5c58;
+      --brown-dot: #9e827e;
+      --line-color: #f3d7e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Mali', cursive, sans-serif;
+    }
+
+    body {
+      background-color: #fce8ef;
+      /* ลายจุด Polka dot พื้นหลังรอบนอก */
+      background-image: radial-gradient(var(--brown-dot) 2.5px, transparent 2.5px);
+      background-size: 28px 28px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 12px;
+      color: var(--brown-text);
+    }
+
+    /* กรอบหน้าต่างสไตล์เบราว์เซอร์ญี่ปุ่นตามภาพเรฟ */
+    .browser-window {
+      width: 100%;
+      max-width: 820px;
+      background-color: #fffcfd;
+      border-radius: 24px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 30px rgba(232, 111, 150, 0.22);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* แถบด้านบนสุด (Top Bar) */
+    .top-bar {
+      background: linear-gradient(90deg, #ffd6e4, #ffeaf1);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #f5b5ca;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #ff9ebb;
+      border: 2px solid #fff;
+    }
+    .dot:nth-child(2) { background-color: #ffc2d4; }
+    .dot:nth-child(3) { background-color: #ffe0e9; }
+
+    .nav-pills {
+      display: flex;
+      gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--brown-text);
+    }
+
+    .nav-pills span {
+      background: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      box-shadow: 0 2px 5px rgba(255, 158, 187, 0.2);
+    }
+
+    /* พื้นที่เนื้อหาลายสมุดโน้ตมีเส้น */
+    .notebook-content {
+      padding: 30px 24px 40px;
+      background-color: #fffbfc;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        var(--line-color) 31px,
+        var(--line-color) 32px
+      );
+      position: relative;
+    }
+
+    /* โลโก้ร้านมุมบน */
+    .shop-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .shop-badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--pink-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--pink-main);
+      margin-bottom: 10px;
+      box-shadow: 0 3px 0 var(--pink-soft);
+    }
+
+    /* ป้ายหัวข้อสีชมพูขอบขาวตามเรฟ */
+    .ribbon-title {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffadc7 0%, #ff8fb3 100%);
+      color: #ffffff;
+      font-size: 1.75rem;
+      font-weight: 700;
+      padding: 8px 34px;
+      border-radius: 50px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(255, 143, 179, 0.45);
+      text-shadow: 1px 1px 2px rgba(180, 70, 105, 0.5);
+      letter-spacing: 0.5px;
+    }
+
+    .sub-desc {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--brown-text);
+      background: rgba(255, 255, 255, 0.85);
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 12px;
+    }
+
+    /* กล่องค้นหา */
+    .search-box-wrapper {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 22px;
+      border: 3px solid var(--pink-main);
+      box-shadow: 0 6px 0 var(--pink-soft);
+    }
+
+    .search-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 2px solid #ffd1e0;
+      background-color: #fff9fb;
+      font-size: 1rem;
+      color: var(--brown-text);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--pink-dark);
+      background-color: #fff;
+      box-shadow: 0 0 0 4px rgba(255, 158, 187, 0.2);
+    }
+
+    .search-btn {
+      padding: 12px 24px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(180deg, #ff9ebb 0%, #f57aa1 100%);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #d65c83;
+      transition: transform 0.1s;
+    }
+
+    .search-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .search-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #d65c83;
+    }
+
+    /* สถานะการโหลดและข้อความแจ้งเตือน */
+    .status-message {
+      text-align: center;
+      padding: 20px;
+      font-weight: 600;
+      color: var(--pink-dark);
+      display: none;
+    }
+
+    /* การ์ดแสดงรายการพัสดุ */
+    .results-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .parcel-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 2.5px solid #ffc2d4;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(255, 158, 187, 0.15);
+      position: relative;
+      animation: popIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px dashed #ffe0e9;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fb-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .china-badge {
+      background-color: #fff0f5;
+      color: #d95b83;
+      border: 1.5px solid #ffadc7;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-item {
+      background: #fff9fb;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid #ffe3ec;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      color: #9e827e;
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brown-text);
+    }
+
+    .balance-due {
+      color: #e6497a;
+    }
+
+    .balance-paid {
+      color: #4caf50;
+    }
+
+    /* กล่องเลขพัสดุไทย */
+    .tracking-box {
+      background: linear-gradient(90deg, #ffeaf1, #fff5f8);
+      border: 2px dashed var(--pink-main);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .copy-btn {
+      background: #ffffff;
+      border: 2px solid var(--pink-main);
+      color: var(--pink-dark);
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--pink-main);
+      color: #ffffff;
+    }
+
+    /* แถบด้านล่าง */
+    .footer-note {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: #9e827e;
+    }
+
+    .footer-logo {
+      font-family: 'Sriracha', cursive;
+      font-size: 1.3rem;
+      color: var(--pink-dark);
+      text-shadow: 2px 2px 0 #fff;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="browser-window">
+    <!-- แถบเมนูด้านบนสไตล์เบราว์เซอร์ -->
+    <div class="top-bar">
+      <div class="window-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <div class="nav-pills">
+        <span>🎀 Tracking</span>
+        <span>🌸 Arisara Shop</span>
+      </div>
+    </div>
+
+    <!-- พื้นที่เนื้อหา -->
+    <div class="notebook-content">
+      <div class="shop-header">
+        <div class="shop-badge">✨ ระบบตรวจสอบสถานะสินค้าพรีออเดอร์ ✨</div><br>
+        <h1 class="ribbon-title">เช็คสถานะพัสดุ</h1><br>
+        <p class="sub-desc">กรอกชื่อ Facebook ลูกค้า เพื่อตรวจสอบยอดและเลขพัสดุได้เลยค่ะ 🐰💕</p>
+      </div>
+
+      <!-- กล่องค้นหา -->
+      <div class="search-box-wrapper">
+        <form class="search-form" id="searchForm">
+          <input 
+            type="text" 
+            id="fbInput" 
+            class="search-input" 
+            placeholder="พิมพ์ชื่อ Facebook ของคุณลูกค้า..." 
+            required
+          >
+          <button type="submit" class="search-btn">🔍 ค้นหา</button>
+        </form>
+      </div>
+
+      <!-- ข้อความแจ้งสถานะ -->
+      <div id="loadingMsg" class="status-message">
+        🌸 กำลังค้นหาข้อมูลพัสดุ รอสักครู่นะคะ...
+      </div>
+      <div id="notFoundMsg" class="status-message">
+        🥺 ไม่พบชื่อ Facebook นี้ในระบบ ลองตรวจสอบตัวสะกดอีกครั้งนะคะ
+      </div>
+
+      <!-- พื้นที่แสดงผลการ์ดพัสดุ -->
+      <div id="resultsContainer" class="results-container"></div>
+
+      <!-- ท้ายกระดาษ -->
+      <div class="footer-note">
+        <p>อย่าลืมถ่ายคลิปวิดีโอตอนแกะพัสดุเพื่อใช้เคลมกรณีสินค้ามีปัญหานะคะ 📹✨</p>
+        <div class="footer-logo">♡ ARISARA SHOP ♡</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ⚠️ นำ URL ของ Google Apps Script ที่ Deploy แล้วมาวางแทนที่ข้อความด้านล่างนี้ ⚠️
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrPqrL8lbLcXAsQqY8tsNW_PWLcwAzb0CbE3j5PBrXK2y3lZhnfd6oXpOyQzGQ5oh2dA/exec";
+
+    const searchForm = document.getElementById('searchForm');
+    const fbInput = document.getElementById('fbInput');
+    const loadingMsg = document.getElementById('loadingMsg');
+    const notFoundMsg = document.getElementById('notFoundMsg');
+    const resultsContainer = document.getElementById('resultsContainer');
+
+    searchForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const query = fbInput.value.trim();
+      if (!query) return;
+
+      // รีเซ็ตหน้าจอ
+      resultsContainer.innerHTML = '';
+      notFoundMsg.style.display = 'none';
+      loadingMsg.style.display = 'block';
+
+      try {
+        const response = await fetch(`${SCRIPT_URL}?fb=${encodeURIComponent(query)}`);
+        const result = await response.json();
+        
+        loadingMsg.style.display = 'none';
+
+        if (result.status === "success" && result.data.length > 0) {
+          renderCards(result.data);
+        } else {
+          notFoundMsg.style.display = 'block';
+        }
+      } catch (error) {
+        loadingMsg.style.display = 'none';
+        alert("เกิดข้อผิดพลาดในการเชื่อมต่อระบบ กรุณาลองใหม่อีกครั้งค่ะ");
+        console.error(error);
+      }
+    });
+
+    function renderCards(items) {
+      items.forEach(item => {
+        const isPaid = item.balance === "0" || item.balance === "-";
+        const balanceClass = isPaid ? "balance-paid" : "balance-due";
+        const balanceText = isPaid ? "ชำระครบแล้ว (0 บาท)" : `${item.balance} บาท`;
+
+        const card = document.createElement('div');
+        card.className = 'parcel-card';
+        card.innerHTML = `
+          <div class="card-header">
+            <div class="fb-name">🎀 FB: ${escapeHtml(item.fb)}</div>
+            <div class="china-badge">🇨🇳 ${escapeHtml(item.chinaStatus)}</div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item" style="grid-column: 1 / -1;">
+              <div class="info-label">📦 สินค้าที่สั่ง</div>
+              <div class="info-value">${escapeHtml(item.item)}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">💰 ยอดรวมทั้งหมด</div>
+              <div class="info-value">${escapeHtml(item.total)} บาท</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">💳 ยอดค้างชำระ</div>
+              <div class="info-value ${balanceClass}">${escapeHtml(balanceText)}</div>
+            </div>
+          </div>
+
+          <div class="tracking-box">
+            <div>
+              <div class="info-label">🚚 ขนส่งไทย: <strong>${escapeHtml(item.thaiCarrier)}</strong></div>
+              <div class="info-value" style="color: #e86f96; letter-spacing: 0.5px;">
+                เลขพัสดุ: ${escapeHtml(item.thaiTracking)}
+              </div>
+            </div>
+            ${item.thaiTracking && item.thaiTracking !== "-" ? `
+              <button class="copy-btn" onclick="copyTracking('${escapeHtml(item.thaiTracking)}', this)">
+                📋 คัดลอกเลข
+              </button>
+            ` : ''}
+          </div>
+        `;
+        resultsContainer.appendChild(card);
+      });
+    }
+
+    function copyTracking(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = "✅ คัดลอกแล้ว!";
+        setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
